@@ -1,27 +1,26 @@
 # KicksDashboard (ConsenAuto)
 
-Dashboard personalizado para **Android Auto** y pantalla móvil optimizado para **Nissan Kicks e-POWER**.
+Dashboard personalizado en **modo oscuro** para **Android Auto** y pantalla móvil optimizado para **Nissan Kicks e-POWER**.
 
 ![Vista previa del Dashboard](preview_dashboard.png)
 
 ## Características Principales
 
+- **Reproductor Spotify Neón con Espectro Rítmico (`AudioBeatTracker` + `SpotifyMediaListener`)**:
+  - Tarjeta principal izquierda en estilo oscuro con borde degradado naranja/fucsia/morado, carátula, canción, artista, álbum y botón interactivo de favorito.
+  - Visualizador de audio en tiempo real (`Visualizer` FFT sobre la mezcla del sistema) con 28 barras espectrales y onda luminosa que pulsan al ritmo de la música.
+  - Barra de progreso dinámica en tiempo real y controles completos de reproducción.
 - **Mapa GPS en Tiempo Real (`MapTileManager` + `LocationPlaceResolver`)**:
-  - Visualización en vivo con mosaicos cartográficos reales (ArcGIS World Street Map de día y ArcGIS Dark Gray de noche).
-  - Indicador de rumbo y trazo azul del recorrido reciente.
-  - Geocodificación inversa automática que muestra en tiempo real la calle y zona actual por donde circulas.
-  - Botón directo para centrar ubicación y acceso rápido a Google Maps.
-- **Reproductor Spotify (`SpotifyMediaListener`)**:
-  - Sincronización en vivo con carátula del álbum, título de canción, artista y álbum.
-  - Barra de progreso dinámica en tiempo real con tiempos y controles de reproducción (anterior, reproducir/pausar, siguiente).
+  - Tarjeta horizontal inferior con mosaicos cartográficos reales en modo oscuro (ArcGIS `World_Dark_Gray_Base`), flecha de rumbo y trazo azul del recorrido reciente.
+  - Geocodificación inversa en vivo con el nombre de la calle/zona actual, botón para centrar ubicación y acceso directo **Abrir mapa**.
 - **Clima en Tiempo Real (`WeatherService`)**:
   - Datos en vivo de Open-Meteo basados en tu ubicación GPS: temperatura actual, descripción en español, ícono vectorial y temperaturas máxima / mínima del día.
 - **Velocímetro Transparente (`GpsSpeedTracker`)**:
-  - Velocidad en `km/h` e indicador de estado GPS integrados limpiamente junto al vehículo.
-- **Saludo Dinámico y Modo Día / Noche Automático (`DashboardState`)**:
+  - Velocidad en `km/h` e indicador de estado `GPS` flotando limpiamente junto al vehículo.
+- **Saludo Dinámico por Horario en Modo Oscuro Permanente (`DashboardState`)**:
   - Mañana (`< 12:00`): *"Buenos días, Nancy"*
   - Tarde (`12:00 - 18:59`): *"Buenas tardes, Nancy"*
-  - Noche (`>= 19:00`): *"Buenas noches, Nancy"* + cambio automático completo a **Modo Oscuro** (fondo nocturno de la Nissan Kicks, tarjetas en cristal oscuro y mapa nocturno).
+  - Noche (`>= 19:00`): *"Buenas noches, Nancy"*
 
 ## Instalación Rápida
 

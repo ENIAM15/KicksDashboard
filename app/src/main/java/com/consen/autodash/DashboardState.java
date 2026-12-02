@@ -41,6 +41,7 @@ public class DashboardState {
     public static volatile String trackAlbum = "";
     public static volatile Bitmap albumArt = null;
     public static volatile boolean isPlaying = false;
+    public static volatile boolean isLiked = false;
 
     // Métricas precisas de reproducción y progreso
     public static volatile long playbackPositionMs = 0;
@@ -66,11 +67,10 @@ public class DashboardState {
     }
 
     /**
-     * Indica si el dashboard debe mostrarse en modo oscuro nocturno (19:00 a 05:59).
+     * Modo oscuro activo permanentemente según preferencia del usuario.
      */
     public static boolean isNightMode() {
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        return hour >= 19 || hour < 6;
+        return true;
     }
 
     public static synchronized void addTrailPoint(double lat, double lon) {

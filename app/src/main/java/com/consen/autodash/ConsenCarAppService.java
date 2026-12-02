@@ -40,6 +40,7 @@ public class ConsenCarAppService extends CarAppService {
                 GpsSpeedTracker.start(getCarContext());
                 WeatherService.startPeriodicWeather(getCarContext());
                 SpotifyMediaListener.refreshSessions(getCarContext());
+                AudioBeatTracker.start(getCarContext());
                 return new ConsenCarScreen(getCarContext());
             }
         };
@@ -132,6 +133,10 @@ public class ConsenCarAppService extends CarAppService {
             }
             if (renderer.hitSpotify.contains(x, y)) {
                 DashboardState.openSpotify(getCarContext());
+                return;
+            }
+            if (renderer.hitHeart.contains(x, y)) {
+                DashboardState.isLiked = !DashboardState.isLiked;
                 return;
             }
             if (renderer.hitMapsCenter.contains(x, y)) {

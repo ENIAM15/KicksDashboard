@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
         GpsSpeedTracker.start(this);
         WeatherService.startPeriodicWeather(this);
         SpotifyMediaListener.refreshSessions(this);
+        AudioBeatTracker.start(this);
     }
 
     private void hideSystemUI() {
@@ -165,6 +166,10 @@ public class MainActivity extends Activity {
                 if (renderer.hitProgressBar.contains(x, y)) {
                     float ratio = (x - renderer.hitProgressBar.left) / renderer.hitProgressBar.width();
                     DashboardState.seekTo(ratio);
+                    return true;
+                }
+                if (renderer.hitHeart.contains(x, y)) {
+                    DashboardState.isLiked = !DashboardState.isLiked;
                     return true;
                 }
                 if (renderer.hitMapsCenter.contains(x, y)) {
